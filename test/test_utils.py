@@ -30,6 +30,7 @@ from phippery.utils import get_annotation_table
 
 from phippery.utils import to_wide_csv
 from phippery.utils import dataset_from_csv
+from phippery.utils import collect_counts
 
 
 def test_tall_ds_shape():
@@ -69,3 +70,18 @@ def test_csv_functions(tmp_path):
         counts_table_filename = f"{d}/{prefix}_counts.csv"
     )
     assert ds_from_disk.equals(ds_from_mem)
+
+
+def test_collect_counts(tmp_path):
+    """assert that sample counts are merged and sorted by peptide and sample"""
+
+    (tmp_path / "1.counts.tsv").write_text("2\t5\n0\t3\n")
+    (tmp_path / "0.counts.tsv").write_text("1\t7\n0\t4\n")
+
+    counts = collect_counts(
+        [str(tmp_path / "1.counts.tsv"), str(tmp_path / "0.counts.tsv")]
+    )
+
+    assert list(counts.index) == [0, 1, 2]
+    assert list(counts.columns) == [0, 1]
+    assert counts.values.tolist() == [[4, 3], [7, 0], [0, 5]]

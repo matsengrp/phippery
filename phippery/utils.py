@@ -208,8 +208,8 @@ def collect_counts(counts):
 
     merged_counts_df.columns = merged_counts_df.columns.astype(int)
     merged_counts_df.index = merged_counts_df.index.astype(int)
-    merged_counts_df.sort_index(inplace=True)
-    merged_counts_df.sort_index(axis=1, inplace=True)
+    merged_counts_df = merged_counts_df.sort_index()
+    merged_counts_df = merged_counts_df.sort_index(axis=1)
 
     return merged_counts_df
 
@@ -601,7 +601,7 @@ def _collect_sample_table(sample_table_filename: str):
     if sample_table.index.dtype != "int64":
         raise ValueError("The index values for sample_id must be inferred as integers")
 
-    sample_table.sort_index(inplace=True)
+    sample_table = sample_table.sort_index()
     return sample_table
 
 
@@ -616,7 +616,7 @@ def _collect_peptide_table(peptide_table_filename: str):
     if peptide_table.index.dtype != "int64":
         raise ValueError("The index values for peptide_id must be inferred as integers")
 
-    peptide_table.sort_index(inplace=True)
+    peptide_table = peptide_table.sort_index()
     return peptide_table
 
 
@@ -639,8 +639,8 @@ def _collect_counts_matrix(counts_matrix_filename: str):
             "row index values much be able to cast to type 'int' to match peptide table index"
         )
 
-    counts_matrix.sort_index(inplace=True)
-    counts_matrix.sort_index(axis=1, inplace=True)
+    counts_matrix = counts_matrix.sort_index()
+    counts_matrix = counts_matrix.sort_index(axis=1)
 
     return counts_matrix
 
