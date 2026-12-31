@@ -99,7 +99,11 @@ def load_from_csv(
       Currently only accepting a single enrichment matrix.
     """
 
-    ds = utils.dataset_from_csv(counts_matrix, peptide_table, sample_table)
+    ds = utils.dataset_from_csv(
+        peptide_table_filename=peptide_table,
+        sample_table_filename=sample_table,
+        counts_table_filename=counts_matrix,
+    )
     utils.dump(ds, output)
 
 
